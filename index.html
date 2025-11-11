@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Developer Portfolio — Advanced Animations</title>
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- Normalize + small reset -->
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#7c5cff; --glass: rgba(255,255,255,0.06);
+      --glass2: rgba(255,255,255,0.03);
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6eef8;background:linear-gradient(180deg,#071024 0%,var(--bg) 60%);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1100px;margin:28px auto;padding:28px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#3ac7ff);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;box-shadow:0 6px 18px rgba(124,92,255,0.18)}
+    nav{display:flex;gap:12px}
+    nav a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600}
+    nav a:hover{color:white;background:var(--glass)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:34px;align-items:center;margin-top:34px}
+    .hero .intro h1{font-size:clamp(28px,5vw,44px);line-height:1.02;margin:0}
+    .intro p{color:var(--muted);margin-top:12px;font-size:15px}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#56d0ff);color:white;font-weight:700;box-shadow:0 6px 18px rgba(92,72,220,0.18)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
+
+    /* Float card */
+    .device{position:relative;background:linear-gradient(180deg,var(--card),#081123);border-radius:18px;padding:18px;box-shadow:0 10px 40px rgba(2,6,23,0.7);min-height:420px;display:flex;flex-direction:column}
+    .screen{flex:1;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#05102a,#081024);display:grid;grid-template-rows:auto 1fr;padding:14px}
+    .navrow{display:flex;gap:8px;align-items:center}
+    .dot{width:10px;height:10px;border-radius:999px;background:#ff6b6b}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    .mini{padding:10px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);font-size:13px}
+
+    /* sections */
+    section{margin-top:56px}
+    .cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{border-radius:14px;padding:18px;background:linear-gradient(180deg,var(--glass),transparent);backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .project{min-height:160px;display:flex;flex-direction:column;justify-content:space-between}
+
+    footer{margin:48px 0;color:var(--muted);font-size:14px;text-align:center}
+
+    /* tiny utilities */
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass2);font-weight:700;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .cards-grid{grid-template-columns:repeat(2,1fr)}
+      .device{min-height:360px}
+    }
+    @media (max-width:640px){
+      .cards-grid{grid-template-columns:1fr}
+      nav{display:none}
+      .wrap{padding:18px}
+    }
+
+    /* 3D tilt effect placeholder */
+    .tilt{transform-style:preserve-3d;transition:transform 0.18s cubic-bezier(.2,.9,.3,1)}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">SB</div>
+        <div>
+          <div style="font-weight:800">Sherwin Britto</div>
+          <div style="font-size:12px;color:var(--muted)">Frontend • React</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div class="intro">
+        <div class="pill">Fronend Development</div>
+        <h1 id="headline">I build delightful interfaces with motion ✨</h1>
+        <p>Interactive UIs, micro‑animations, and smooth performance. I combine React, modern CSS and GSAP to design engaging web experiences.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">See Projects</a>
+          <a class="btn ghost" href="#contact">Hire me</a>
+        </div>
+
+        <!-- small feature list with animated bullets -->
+        <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+          <span class="mini pill">React</span>
+          <span class="mini pill">GSAP</span>
+          <span class="mini pill">Tailwind / CSS</span>
+          <span class="mini pill">Java</span>
+        </div>
+
+      </div>
+
+      <aside class="device" aria-hidden>
+        <div class="screen" id="mock-screen">
+          <div class="navrow">
+            <div style="display:flex;gap:8px;align-items:center">
+              <div class="dot"></div>
+              <div style="width:8px;height:8px;border-radius:50%;background:#ffd166"></div>
+              <div style="width:8px;height:8px;border-radius:50%;background:#06d6a0"></div>
+            </div>
+            <div style="margin-left:auto;color:var(--muted);font-size:13px">portfolio.demo</div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:12px;align-items:center">
+            <div style="flex:1">
+              <div style="font-weight:700">Projects</div>
+              <div style="color:var(--muted);font-size:13px;margin-top:6px">Interactive cards • 3D tilt • smooth transitions</div>
+              <img style="width: 150px; height: 160px;" src="WhatsApp Image 2025-11-11 at 1.56.33 PM.jpeg" alt="">
+            </div>
+            <div style="width:84px;display:flex;flex-direction:column;gap:8px">
+              <div class="mini">UI</div>
+              <div class="mini">UX</div>
+            </div>
+          </div>
+
+          <div class="cards" style="margin-top:16px">
+            <div class="mini tilt">Weather App</div>
+            <div class="mini tilt">E‑commerce</div>
+            <div class="mini tilt">Task Manager</div>
+            <div class="mini tilt">Blog CMS</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section id="about">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:18px">
+        <div>
+          <h2 style="margin:0">About me</h2>
+          <p style="color:var(--muted);max-width:640px;margin-top:12px">I'm a developer focused on creating polished user experiences. My background spans frontend engineering, animation systems and component design. I love optimizing both the code and the motion to make interactions feel alive.</p>
+        </div>
+        <div style="text-align:right;color:var(--muted)">
+          <div style="font-weight:800">Open to work</div>
+          <div style="margin-top:8px">Available for freelance & full‑time roles</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Highlighted projects</h2>
+      <div class="cards-grid" style="margin-top:14px">
+        <article class="card project tilt" data-tilt>
+          <div>
+            <h3 style="margin:0">Winter Clothing Website </h3>
+            <p style="color:var(--muted);margin-top:6px">Developed a dynamic online shopping platform for winter apparel using JavaScript. Designed an intuitive interface that allows users to browse collections, view product details, add items to the cart, and experience a smooth, user-friendly shopping journey.</p>
+            <a href="https://wintercloths.netlify.app/">Click Here</a>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px">
+            <div style="font-weight:700">HTML CSS JavaScript</div>
+            <div style="font-size:12px;color:var(--muted)">Live demo</div>
+          </div>
+        </article>
+
+        <article class="card project tilt" data-tilt>
+          <div>
+            <h3 style="margin:0">Tanjore Pantings Website</h3>
+            <p style="color:var(--muted);margin-top:6px">Designed and developed a personal portfolio website dedicated to Tanjore paintings, featuring an 
+elegant gallery layout, detailed artwork descriptions, and a responsive design built with React and 
+Vite. </p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px">
+            <div style="font-weight:700">React </div>
+            <div style="font-size:12px;color:var(--muted)">Github</div>
+          </div>
+        </article>
+
+        <!-- <article class="card project tilt" data-tilt>
+          <div>
+            <h3 style="margin:0">Realtime Chat App</h3>
+            <p style="color:var(--muted);margin-top:6px">Websocket powered chat with presence indicators, typing animations and message reactions.</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px">
+            <div style="font-weight:700">Socket.io • Express</div>
+            <div style="font-size:12px;color:var(--muted)">Source</div>
+          </div>
+        </article> -->
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills & Tools</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+        <div class="mini">HTML</div>
+        <div class="mini">CSS</div>
+        <div class="mini">JavaScript</div>
+        <div class="mini">Bootstrap</div>
+        <div class="mini">React js</div>
+        <div class="mini">SQL</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div style="display:flex;gap:18px;align-items:flex-start;margin-top:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <form id="contactForm" onsubmit="return false">
+            <label style="display:block;margin-bottom:8px">Your email</label>
+            <input id="email" type="email" placeholder="you@example.com" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:white">
+            <label style="display:block;margin:10px 0 8px">Message</label>
+            <textarea id="message" rows="4" placeholder="Say hello..." style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:white"></textarea>
+            <div style="margin-top:12px"><button class="btn" id="send">Send message</button></div>
+          </form>
+        </div>
+        <div style="min-width:220px;color:var(--muted)">
+          <div style="font-weight:700">Email</div>
+          <div style="margin-top:6px">vikas.dev@example.com</div>
+          <div style="margin-top:12px;font-weight:700">Location</div>
+          <div style="margin-top:6px">Bengaluru, India</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>Designed & built with motion • © <span id="year"></span> Dev Vikas</footer>
+  </div>
+
+  <!-- GSAP + plugins CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Observer.min.js"></script>
+
+  <script>
+    // Generic helpers
+    const $ = (s)=>document.querySelector(s);
+    const $$ = (s)=>Array.from(document.querySelectorAll(s));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 1) Entrance animation for hero
+    gsap.registerPlugin(ScrollTrigger, Observer);
+
+    gsap.from('#headline', {y:28, opacity:0, duration:0.9, ease:'power3.out', delay:0.12});
+    gsap.from('.intro p', {y:18, opacity:0, duration:0.9, ease:'power3.out', delay:0.22});
+    gsap.from('.device', {y:40, opacity:0, duration:1, ease:'elastic.out(1,0.6)', delay:0.32});
+
+    // 2) Staggered reveal for project cards when they enter viewport
+    gsap.from('.card', {
+      scrollTrigger:{trigger:'.cards-grid', start:'top 80%'},
+      y:24, opacity:0, stagger:0.14, duration:0.8, ease:'power3.out'
+    });
+
+    // 3) Floating micro-motion on device cards
+    gsap.to('#mock-screen', {y:-6, x:0, rotation:0.4, duration:3, yoyo:true, repeat:-1, ease:'sine.inOut'});
+
+    // 4) 3D tilt effect for elements with data-tilt
+    function bindTilt(el){
+      const rect = el.getBoundingClientRect();
+      el.addEventListener('pointermove', (e)=>{
+        const cx = rect.left + rect.width/2;
+        const cy = rect.top + rect.height/2;
+        const dx = e.clientX - cx; const dy = e.clientY - cy;
+        const rx = (-dy / rect.height) * 8; // rotateX
+        const ry = (dx / rect.width) * 10; // rotateY
+        el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(6px)`;
+      });
+      el.addEventListener('pointerleave', ()=>{el.style.transform='perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0)';});
+    }
+    $$('.tilt').forEach(bindTilt);
+
+    // 5) Fancy headline split animation (character-wise)
+    const head = document.getElementById('headline');
+    const text = head.textContent.trim();
+    head.textContent = '';
+    text.split('').forEach((ch, i)=>{
+      const span = document.createElement('span');
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      span.style.display = 'inline-block';
+      span.style.transformOrigin = '0 50%';
+      head.appendChild(span);
+    });
+    gsap.from('#headline span', {y:40, opacity:0, duration:0.9, ease:'back.out(1.4)', stagger:0.02, delay:0.1});
+
+    // 6) Micro interactions for form
+    $('#send').addEventListener('click', ()=>{
+      const btn = $('#send');
+      gsap.to(btn, {scale:0.96, duration:0.08, yoyo:true, repeat:1});
+      const email = $('#email').value.trim();
+      const message = $('#message').value.trim();
+      if(!email || !message){
+        gsap.to(btn, {background:'#ff6b6b', color:'#fff', duration:0.3});
+        setTimeout(()=>gsap.to(btn,{background:'linear-gradient(90deg,var(--accent),#56d0ff)',color:'#fff',duration:0.3}),700);
+        alert('Please enter email and message — this demo does not send mail.');
+        return;
+      }
+      // small success animation
+      const orig = btn.innerHTML;
+      btn.innerHTML = 'Sent ✓';
+      gsap.to(btn, {scale:1.04, duration:0.12, yoyo:true, repeat:1});
+      setTimeout(()=>btn.innerHTML = orig, 1800);
+    });
+
+    // 7) Parallax-ish scroll for hero background
+    ScrollTrigger.create({
+      trigger: 'body',
+      start: 'top top',
+      onUpdate: self => {
+        const p = Math.min(1, self.progress*1.4);
+        document.body.style.background = `linear-gradient(180deg, rgba(7,16,36,${0.9 - p*0.3}) 0%, ${p>0.6?'#071026':'#0f1724'} 60%)`;
+      }
+    });
+
+    // 8) Observe project cards for additional micro-animation when mouse near
+    Observer.create({target: document, type: 'pointer', onMove: () => {
+      const mx = window.innerWidth/2;
+      const my = window.innerHeight/2;
+      $$('.card').forEach((c,i)=>{
+        const r = c.getBoundingClientRect();
+        const dx = (r.left + r.width/2) - mx;
+        const dy = (r.top + r.height/2) - my;
+        const d = Math.hypot(dx,dy);
+        const s = Math.max(0.98, 1 - Math.min(0.06, d/4000));
+        gsap.to(c, {scale: s, duration: 0.5, overwrite:true});
+      })
+    }});
+
+  </script>
+
+  <!-- Accessibility + small note -->
+  <!-- 
+    This is a single-file portfolio demo optimized for animation: 
+    • Uses GSAP for performant timeline + scroll triggers
+    • 3D tilt + character-split headline
+    • Replace images / links with your own project URLs and GitHub
+  -->
+</body>
+</html>
